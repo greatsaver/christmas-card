@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞快乐 · 专属祝福</title>
+<style>
+:root{--gold:#f6d98b;--cream:#fff7e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;color:var(--cream);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 15%,#205a45,#0b342b 48%,#061e1a);display:flex;justify-content:center;align-items:center}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:-20px;color:white;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px white}
+@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
+.wrap{width:min(100%,820px);display:grid;grid-template-columns:1fr .85fr;gap:18px;align-items:stretch;position:relative;z-index:1}
+.card,.editor{border:1px solid #e9d59a66;border-radius:24px;background:linear-gradient(145deg,#0d3b30ed,#08271fee);box-shadow:0 20px 70px #0007;padding:28px}
+.card{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:590px;overflow:hidden}
+.eyebrow{letter-spacing:.28em;font-size:11px;color:var(--gold)}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,62px);margin:12px 0 5px;color:#fff1cf;text-shadow:0 0 22px #f4d78c55}
+.subtitle{font-size:14px;color:#e9dfc8;letter-spacing:.08em}
+.scene{height:245px;position:relative;display:flex;justify-content:center;align-items:center}
+.tree{position:relative;width:205px;height:235px;filter:drop-shadow(0 10px 15px #0007)}
+.star{position:absolute;top:0;left:calc(50% - 15px);font-size:32px;color:#ffe8a4;text-shadow:0 0 20px #ffe9a5;animation:twinkle 1.7s infinite alternate;z-index:2}
+@keyframes twinkle{to{transform:scale(1.18) rotate(12deg)}}
+.branch{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--c)}
+.b1{top:32px;--w:48px;--h:67px;--c:#26714e}.b2{top:68px;--w:72px;--h:78px;--c:#1d6345}.b3{top:108px;--w:98px;--h:85px;--c:#18573d}.b4{top:145px;--w:121px;--h:82px;--c:#124a35}
+.trunk{position:absolute;bottom:0;left:calc(50% - 12px);width:24px;height:32px;background:linear-gradient(90deg,#633b26,#a66a3c,#57331f)}
+.light{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffdf83;box-shadow:0 0 9px 3px #ffd76a99;animation:blink 1.4s infinite alternate}
+.light:nth-of-type(1){top:80px;left:87px}.light:nth-of-type(2){top:112px;left:130px;background:#e86c68}.light:nth-of-type(3){top:140px;left:70px}.light:nth-of-type(4){top:170px;left:142px;background:#e86c68}.light:nth-of-type(5){top:190px;left:96px}
+@keyframes blink{to{opacity:.35;transform:scale(.7)}}
+.gift{position:absolute;right:calc(50% - 155px);bottom:16px;width:68px;height:59px;cursor:pointer;transition:.25s;filter:drop-shadow(0 7px 7px #0005)}
+.gift:hover{transform:translateY(-6px)}
+.gift-box{position:absolute;bottom:0;width:68px;height:44px;background:linear-gradient(90deg,#a92735,#d64a4e,#a92735)}
+.lid{position:absolute;top:7px;left:-5px;width:78px;height:16px;background:linear-gradient(90deg,#c43a43,#ee7770,#b52d39);border-radius:4px;transform-origin:8px 14px;transition:.7s}
+.ribbon{position:absolute;left:28px;top:7px;width:12px;height:52px;background:#f1d28a}.bow{position:absolute;top:-8px;left:23px;width:24px;height:15px;border:5px solid #f1d28a;border-radius:100% 100% 10% 100%;transform:rotate(25deg)}
+.gift.open .lid{transform:translate(-19px,-34px) rotate(-28deg)}
+.giftHint{position:absolute;right:calc(50% - 181px);bottom:-7px;font-size:10px;color:var(--gold)}
+.message{min-height:120px;color:#fff0d0;font-size:16px;line-height:1.9;padding:0 8px}
+.message strong{display:block;font-family:Georgia,serif;font-size:24px;color:#ffdf9b;font-weight:500;margin-bottom:4px}
+#toLine{color:#f8e4b6;font-size:15px;margin-bottom:5px}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+button{border:1px solid #e8cf8c88;border-radius:999px;padding:11px 17px;background:#e8cf8c;color:#17372c;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:#f8e8bf}
+.editor h2{margin:0 0 8px;font-size:21px;color:#ffe8b3}
+.editor p{font-size:13px;color:#d2dfd3;line-height:1.7;margin:0 0 18px}
+label{display:block;font-size:13px;color:#f3dfb1;margin:13px 0 6px}
+input,textarea{width:100%;border:1px solid #d7c38a66;border-radius:10px;padding:11px 12px;background:#061f1bcc;color:#fff7e8;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:#f2d48c}
+textarea{min-height:95px;resize:vertical}
+.editor button{width:100%;margin-top:14px}
+.note{font-size:11px!important;color:#aebfb1!important;margin-top:13px!important}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}.card{min-height:540px}.editor{padding:23px}.gift{right:calc(50% - 145px)}.giftHint{right:calc(50% - 168px)}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+<main class="card">
+  <div class="eyebrow">A LITTLE MAGIC FOR YOU</div>
+  <h1>圣诞快乐</h1>
+  <div class="subtitle">愿温暖与美好，伴你度过这个冬天</div>
+  <div class="scene">
+    <div class="tree">
+      <div class="star">✦</div><div class="branch b1"></div><div class="branch b2"></div><div class="branch b3"></div><div class="branch b4"></div>
+      <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="trunk"></div>
+    </div>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="打开礼物"><div class="gift-box"></div><div class="ribbon"></div><div class="lid"></div><div class="bow"></div></div>
+    <div class="giftHint">点击礼物开启惊喜</div>
+  </div>
+  <section class="message" id="message" aria-live="polite">
+    <div id="toLine">送给：亲爱的朋友</div>
+    <strong>🎄 Merry Christmas 🎄</strong>
+    <span id="wishLine">愿你的每一天都有小小的惊喜，愿所有美好如约而至，平安喜乐，心中有光。</span>
+    <div id="fromLine">—— 来自一份温暖的祝福</div>
+  </section>
+  <div class="actions">
+    <button id="openBtn">打开我的礼物 ✨</button>
+    <button class="secondary" id="resetBtn">重新欣赏</button>
+  </div>
+</main>
+<aside class="editor">
+  <h2>制作专属贺卡 ✨</h2>
+  <p>修改下面的内容，再点击「更新贺卡」，左边就会显示你的专属祝福。</p>
+  <label for="recipient">收件人姓名</label>
+  <input id="recipient" maxlength="30" value="亲爱的朋友" placeholder="例如：亲爱的 Amy">
+  <label for="wish">圣诞祝福语</label>
+  <textarea id="wish" maxlength="220">愿你的每一天都有小小的惊喜，愿所有美好如约而至，平安喜乐，心中有光。</textarea>
+  <label for="sender">发送人姓名</label>
+  <input id="sender" maxlength="30" value="一位惦记你的朋友" placeholder="例如：来自 Lily">
+  <button id="updateBtn">更新贺卡</button>
+  <button class="secondary" id="copyBtn">复制我的祝福文字</button>
+  <p class="note">提示：目前这是一份保存在你电脑上的网页。复制祝福文字可以发送给朋友；如果要让朋友直接打开网页，需要再把网页发布到网上。</p>
+</aside>
+</div>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<55;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.55?'❄':'·';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*11)+'s';f.style.animationDelay=(-Math.random()*16)+'s';snow.appendChild(f)}
+const $=id=>document.getElementById(id),gift=$('gift');
+function updateCard(){
+  const recipient=$('recipient').value.trim()||'亲爱的朋友';
+  const wish=$('wish').value.trim()||'愿你度过一个温暖快乐的圣诞节。';
+  const sender=$('sender').value.trim()||'一位惦记你的朋友';
+  $('toLine').textContent='送给：'+recipient;
+  $('wishLine').textContent=wish;
+  $('fromLine').textContent='—— '+sender;
+}
+function openGift(){gift.classList.add('open')}
+function resetGift(){gift.classList.remove('open')}
+$('updateBtn').addEventListener('click',()=>{updateCard();openGift()});
+$('openBtn').addEventListener('click',openGift);
+$('resetBtn').addEventListener('click',resetGift);
+gift.addEventListener('click',openGift);
+gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+$('copyBtn').addEventListener('click',async()=>{
+  updateCard();
+  const text=$('toLine').textContent+'\n🎄 Merry Christmas 🎄\n'+$('wishLine').textContent+'\n'+$('fromLine').textContent;
+  try{await navigator.clipboard.writeText(text);$('copyBtn').textContent='已复制！可以发给朋友了 ✓'}
+  catch(e){window.prompt('请复制下面的祝福文字：',text)}
+});
+updateCard();
+</script>
+</body>
+</html>
